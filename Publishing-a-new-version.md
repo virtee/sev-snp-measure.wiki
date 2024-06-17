@@ -36,12 +36,16 @@ This is the process maintainers need to follow to publish a new sev-snp-measure 
    ```
    git push --tags
    ```
-7. Create the Python packages:
+7. In the [Releases](https://github.com/virtee/sev-snp-measure/releases) page, create a new release from the new vX.Y.Z tag. In the description, paste the relevant section from `CHANGELOG.md`.
+8. Create the Python packages:
    ```
    make build_packages
    ```
-8. Publish the packages to PyPi:
+9. Publish the packages to PyPi:
    ```
    make publish_packages
    ```
    When it asks for username, literally type `__token__` ; for password, paste your PyPi API token (which starts with `pypi-`).
+10. Check the [project page in PyPi](https://pypi.org/project/sev-snp-measure/) and make sure it shows the new published version.
+ 
+
