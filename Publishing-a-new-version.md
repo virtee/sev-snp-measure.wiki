@@ -1,0 +1,47 @@
+This is the process maintainers need to follow to publish a new sev-snp-measure version.
+
+## One-time setup
+
+1. Make sure you have a GPG key which is registered with your github account.
+2. Your `.git/config` should have something like:
+   ```
+   [user]
+     name = ...
+     email = ...
+     signingkey = 1714AC8454ADF3A3
+   [gpg]
+     program = /path/to/bin/gpg
+   ```
+3. Make sure you are part of the sev-snp-measure PyPi project, and get a PyPi API token.
+
+## Publishing a new version
+
+1. Make sure `CHANGELOG.md` is up-to-date with items under the top-most `Unreleased` section. If not, add the relevant items and push to `main`.
+2. Make the following code changes (see example in commit [c3bf176d5](https://github.com/virtee/sev-snp-measure/commit/c3bf176d523450f8648476f14b5e539301a0fec3)):
+   * `CHANGELOG.md`: Change `Unreleased` to the new version number and release date, and create a new `Unreleased` section on top.
+   * `setup.cfg`: Update version
+   * `sevsnpmeasure/cli.py`: Update version
+3. Commit these changes with commit message:
+   ```
+   Version X.Y.Z
+
+   Signed-off-by: First Last <first.last@example.com>
+   ```
+4. Push to main.
+5. Tag the new version (it will ask you for the GPG passphrase):
+   ```
+   git tag vX.Y.Z -a -s -m "Version X.Y.Z"
+   ```
+6. Push the tag:
+   ```
+   git push --tags
+   ```
+7. Create the Python packages:
+   ```
+   make build_packages
+   ```
+8. Publish the packages to PyPi:
+   ```
+   make publish_packages
+   ```
+   When it asks for username, literally type `__token__` and for password paste your API token (which starts with `pypi-`).
