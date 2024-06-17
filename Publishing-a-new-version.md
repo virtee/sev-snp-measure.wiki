@@ -44,4 +44,4 @@ This is the process maintainers need to follow to publish a new sev-snp-measure 
    ```
    make publish_packages
    ```
-   When it asks for username, literally type `__token__` and for password paste your API token (which starts with `pypi-`).
+   When it asks for username, literally type `__token__` ; for password, paste your PyPi API token (which starts with `pypi-`).
