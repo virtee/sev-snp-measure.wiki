@@ -8,7 +8,7 @@ This is the process maintainers need to follow to publish a new sev-snp-measure 
    [user]
      name = ...
      email = ...
-     signingkey = 1714AC8454ADF3A3
+     signingkey = ... # the gpg key ID
    [gpg]
      program = /path/to/bin/gpg
    ```
