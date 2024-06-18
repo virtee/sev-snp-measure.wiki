@@ -13,6 +13,10 @@ This is the process maintainers need to follow to publish a new sev-snp-measure 
      program = /path/to/bin/gpg
    ```
 3. Make sure you are part of the sev-snp-measure PyPi project, and get a PyPi API token.
+4. Install Python dependencies needed for the publishing process:
+   ```
+   pip install build twine
+   ```
 
 ## Publishing a new version
 
